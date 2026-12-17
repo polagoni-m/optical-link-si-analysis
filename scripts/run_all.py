@@ -121,6 +121,13 @@ def configs():
     return out
 
 
+def ber_label(ber: float) -> str:
+    """BER text for figure titles. Values below 1e-18 are artefacts of the
+    Gaussian-tail model (noise far below the eye opening), not achievable
+    error rates, so they are shown only as an upper bound."""
+    return "< 1e-18 (model)" if ber < 1e-18 else f"{ber:.1e}"
+
+
 def eye_image(ax, v, sps, ref, ui_ps, title, vscale=1e3):
     h, xe, ye = eye.eye_histogram(v * vscale, sps, ref)
     ax.imshow(
@@ -303,7 +310,7 @@ def section_time_domain(out, fig_dir, res, quick):
         bits = prbs(31, 1 << 16) if order == 31 else prbs(order)
         r = an.analyze_nrz(cfgB, 1.0e9, bits, 16)
         if order == 31:
-            ib = int(np.argmin(r["bathtub"]))
+            ib = r["best_phase_index"]
             r["eye_height_isi"] = eye.eye_height_nrz(r["samples"][ib][256:], bits[256:], 0, 0)
         patB[f"PRBS{order}"] = {
             k: r[k]
@@ -320,7 +327,7 @@ def section_time_domain(out, fig_dir, res, quick):
         r = an.analyze_nrz(cfg, baud, bits, sps)
         if order == 31:  # drop the window wrap-around junction from the ISI-only metrics
             keep = slice(256, None)
-            ib = int(np.argmin(r["bathtub"]))
+            ib = r["best_phase_index"]
             r["eye_height_isi"] = eye.eye_height_nrz(r["samples"][ib][keep], bits[keep], 0, 0)
         pat[f"PRBS{order}"] = {
             k: r[k]
@@ -377,7 +384,7 @@ def section_time_domain(out, fig_dir, res, quick):
         pdbm = an.required_power_dbm(cfg, baud, t, lo=-35, hi=0, sps=16)  # PRBS7 search
         c2 = replace(cfg, p_avg_w=dbm_to_w(pdbm))
         r = an.analyze_nrz(c2, baud, bits15, 16)
-        ib = int(np.argmin(r["bathtub"]))
+        ib = r["best_phase_index"]
         errs = 0
         n = 0
         qs = []
@@ -458,7 +465,7 @@ def section_time_domain(out, fig_dir, res, quick):
     dv = np.gradient(sim["v_clean"], 1 / sim["fs"])
     tc = jit.crossing_times(sim["v_clean"], mid, 1 / sim["fs"])
     slopes = np.abs(np.interp(tc, np.arange(len(dv)) / sim["fs"], dv))
-    sig_mid = cfg.sigma_v(0.5 * sum(cfg.current_levels()), f_max=sim["fs"] / 2)
+    sig_mid = cfg.sigma_v(0.5 * sum(cfg.current_levels()))
     rj_pred = float(np.sqrt(np.mean((sig_mid / slopes) ** 2)))
     td["jitter"] = {
         "edges": jt["n_edges"],
@@ -621,9 +628,11 @@ def section_rates_and_eq(out, fig_dir, res, quick):
 
     vz = eqz.ffe_apply_waveform(simb["v"], np.array(ffe["taps"]), 1, sps)
     fig, ax = plt.subplots(1, 3, figsize=(10, 3.0), sharey=False)
-    eye_image(ax[0], simb["v"], sps, base["ref"], 1e12 / rate, f"no EQ: BER {base['ber']:.1e}")
-    eye_image(ax[1], simc["v"], sps, ctl["ref"], 1e12 / rate, f"CTLE: BER {ctl['ber']:.1e}")
-    eye_image(ax[2], vz, sps, ffe["ref"], 1e12 / rate, f"7-tap FFE: BER {ffe['ber']:.1e}")
+    eye_image(
+        ax[0], simb["v"], sps, base["ref"], 1e12 / rate, f"no EQ: BER {ber_label(base['ber'])}"
+    )
+    eye_image(ax[1], simc["v"], sps, ctl["ref"], 1e12 / rate, f"CTLE: BER {ber_label(ctl['ber'])}")
+    eye_image(ax[2], vz, sps, ffe["ref"], 1e12 / rate, f"7-tap FFE: BER {ber_label(ffe['ber'])}")
     fig.suptitle(
         f"{cA['label']}, {rate / 1e9:g} Gb/s NRZ PRBS7, {P_RX_DBM:g} dBm (simulated; "
         "BER = statistical)",
@@ -647,7 +656,7 @@ def section_rates_and_eq(out, fig_dir, res, quick):
         sps,
         p4["ref"],
         1e12 / 1.5e9,
-        f"PAM4 1.5 GBd (3 Gb/s), no EQ: BER~{p4['ber_approx']:.1e}",
+        f"PAM4 1.5 GBd (3 Gb/s), no EQ: BER {ber_label(p4['ber_approx'])}",
     )
     fig.tight_layout()
     fig.savefig(fig_dir / "fig09_pam4_eye.png")

@@ -19,7 +19,9 @@ HD_FEC = 3.8e-3  # pre-FEC BER threshold used by [F16] for PAM/OFDM
 
 
 def _sigmas(cfg: LinkConfig, fs: float, n_levels: int = 2) -> np.ndarray:
-    return cfg.sigma_levels(n_levels, f_max=fs / 2)
+    # Full analogue noise bandwidth of the receiver, independent of the
+    # simulation sample rate ``fs`` (kept in the signature for callers).
+    return cfg.sigma_levels(n_levels)
 
 
 def analyze_nrz(
@@ -38,11 +40,16 @@ def analyze_nrz(
     S = eye.phase_samples(v, sps, len(bits), ref)
     sig0, sig1 = _sigmas(cfg, sim["fs"])
     tub, th = eye.bathtub_nrz(S, bits, sig0, sig1)
-    ib = int(np.argmin(tub))
     q_t = eye.ber_to_q(ber_target)
+    # Best phase = lowest BER. Where the Gaussian tail underflows to the same
+    # value (e.g. 0.0) at several phases, break the tie by the largest eye
+    # height at the target BER instead of taking the first phase.
+    eh = np.array([eye.eye_height_nrz(S[p], bits, sig0, sig1, q_t) for p in range(sps)])
+    ib = int(np.lexsort((-eh, tub))[0])
     return {
         "ber": float(tub[ib]),
         "best_phase_ui": (ib - sps // 2) / sps,
+        "best_phase_index": ib,
         "threshold": float(th[ib]),
         "bathtub": tub,
         "eye_height_isi": eye.eye_height_nrz(S[ib], bits, 0, 0, 0.0),

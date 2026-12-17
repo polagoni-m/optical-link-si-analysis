@@ -130,7 +130,11 @@ class LinkConfig:
         if noise:
             rng = rng or np.random.default_rng(0)
             n = len(x)
-            scale = np.sqrt(fs / 2.0)  # one-sided PSD -> per-sample variance
+            # one-sided PSD -> per-sample variance. Discrete white noise only
+            # covers 0..fs/2, so rescale it to carry the full analogue noise
+            # power of the receiver (same sigma as :meth:`sigma_levels`).
+            band_fix = np.sqrt(self.noise_bw() / self.noise_bw(fs / 2.0))
+            scale = np.sqrt(fs / 2.0) * band_fix
             i_pos = np.clip(i_ph, 0.0, None)
             noise_i = scale * (
                 self.in_density * rng.standard_normal(n)

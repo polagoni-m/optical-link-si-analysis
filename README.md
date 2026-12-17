@@ -57,7 +57,10 @@ Code: `olsi/` (`params.py`: every cited number, `link.py`: model,
   Each bit then has an error probability given by the Q-function, and I average
   over the pattern. This is exact for the linear-ISI plus Gaussian-noise model and
   works down to any BER. The threshold is optimised at every sampling phase to
-  build the bathtub curve.
+  build the bathtub curve. The noise sigma uses the receiver's full analogue
+  noise bandwidth (2.19 GHz), not the simulation's Nyquist band, and the
+  time-domain noise is scaled to the same sigma. Where the BER underflows to the
+  same value at several phases, the phase with the largest eye at 1e-12 is used.
 * **Direct error counting.** Noisy waveforms (PRBS15, 40 seeds, 1.31 M bits per
   point) are sampled at the optimum phase and threshold, and errors are counted.
   I report Clopper-Pearson 95 % intervals.
@@ -121,8 +124,8 @@ Adding the 10 kHz AC coupling changes these by less than 1 MHz.
 **Noise budget at -6 dBm, ER 6 dB:** photocurrents are 18.2 / 72.3 uA, and the
 noise bandwidth is 2.19 GHz. The TIA contributes 2.27 mV rms. Shot noise
 contributes 0.56 mV ('0') and 1.13 mV ('1'). The receiver's own noise dominates.
-The RIN what-if moves the 1e-12 sensitivity at 1.7 Gb/s from -14.50 dBm (no RIN)
-to -14.37 dBm at -130 dB/Hz and to -14.07 dBm at -125 dB/Hz.
+The RIN what-if moves the 1e-12 sensitivity at 1.7 Gb/s from -14.36 dBm (no RIN)
+to -14.22 dBm at -130 dB/Hz and to -13.90 dBm at -125 dB/Hz.
 
 ### 2. Eyes, BER, jitter at 1.7 Gb/s (LED A, 833 MHz, -6 dBm)
 
@@ -130,9 +133,9 @@ to -14.37 dBm at -130 dB/Hz and to -14.07 dBm at -125 dB/Hz.
 
 | Pattern | ISI-only eye height | eye height @1e-12 | eye width @1e-12 |
 |---|---|---|---|
-| PRBS7 | 185.1 mV | 151.4 mV | 0.838 UI |
-| PRBS15 | 185.1 mV | 151.4 mV | 0.838 UI |
-| PRBS31 (2^16-bit window) | 185.1 mV | 151.4 mV | 0.838 UI |
+| PRBS7 | 215.4 mV | 181.1 mV | 0.838 UI |
+| PRBS15 | 215.4 mV | 181.1 mV | 0.838 UI |
+| PRBS31 (2^16-bit window) | 215.4 mV | 181.1 mV | 0.838 UI |
 
 The pattern length makes almost no difference here because the LED + receiver
 memory is only a few UI. For the slowest LED (B @ 2.98 kA/cm^2) at 1 Gb/s, the
@@ -146,10 +149,10 @@ power where the statistical BER hits each target):
 
 | P_rx (dBm) | statistical BER | counted errors / bits | counted BER [95 % CI] | BER from Q |
 |---|---|---|---|---|
-| -19.62 | 9.95e-3 | 13145 / 1 310 680 | 1.003e-2 [9.86e-3, 1.02e-2] | 1.00e-2 |
-| -18.30 | 9.94e-4 | 1270 / 1 310 680 | 9.69e-4 [9.16e-4, 1.02e-3] | 1.04e-3 |
-| -17.44 | 9.93e-5 | 126 / 1 310 680 | 9.61e-5 [8.01e-5, 1.14e-4] | 1.24e-4 |
-| -16.79 | 9.92e-6 | 18 / 1 310 680 | 1.37e-5 [8.14e-6, 2.17e-5] | 1.70e-5 |
+| -19.48 | 9.95e-3 | 13149 / 1 310 680 | 1.003e-2 [9.86e-3, 1.02e-2] | 1.00e-2 |
+| -18.16 | 9.94e-4 | 1269 / 1 310 680 | 9.68e-4 [9.16e-4, 1.02e-3] | 1.04e-3 |
+| -17.29 | 9.93e-5 | 125 / 1 310 680 | 9.54e-5 [7.94e-5, 1.14e-4] | 1.24e-4 |
+| -16.65 | 9.92e-6 | 18 / 1 310 680 | 1.37e-5 [8.14e-6, 2.17e-5] | 1.70e-5 |
 
 The statistical prediction falls inside every counted confidence interval. The
 Q-factor estimate drifts pessimistic at low BER because it lumps ISI into a
@@ -158,13 +161,13 @@ Gaussian sigma.
 ![BER vs power](figures/fig05_ber_vs_power.png)
 
 **Sensitivity at 1.7 Gb/s** (average power for BER 1e-9 / 1e-12): LED A 833 MHz
-needs -15.2 / -14.5 dBm, LED A 542 MHz -13.9 / -13.2 dBm, LED A 300 MHz
--9.6 / -8.8 dBm, and LED B 397 MHz -12.3 / -11.5 dBm. LED B at 197 MHz does not
+needs -15.1 / -14.4 dBm, LED A 542 MHz -13.8 / -13.1 dBm, LED A 300 MHz
+-9.5 / -8.6 dBm, and LED B 397 MHz -12.2 / -11.4 dBm. LED B at 197 MHz does not
 reach 1e-9 at 1.7 Gb/s at any power up to +10 dBm, because ISI closes its eye.
 
 **Cross-check against [F16]:** the paper reports BER 1e-9 at -6 dBm. The model
-needs -12.6, -15.2 or -16.6 dBm for an assumed ER of 3, 6 or 10 dB. **The model is
-6.6–10.6 dB more optimistic than the reported result.** Likely reasons, none of
+needs -12.5, -15.1 or -16.4 dBm for an assumed ER of 3, 6 or 10 dB. **The model is
+6.5–10.4 dB more optimistic than the reported result.** Likely reasons, none of
 which I can confirm: unknown extinction ratio and modulation depth, the LED's
 large-signal non-linearity, how "received power" was referenced, excess receiver
 noise at 450 nm, and the different receiver variant (HSA-X-S vs HSPR-X-I).
@@ -176,11 +179,11 @@ the useful part.
 | Quantity | Value |
 |---|---|
 | UI | 588.2 ps |
-| RJ (dual-Dirac tail fit) | 4.18 ps |
-| RJ predicted as sigma_v / slew rate | 4.42 ps |
+| RJ (dual-Dirac tail fit) | 4.25 ps |
+| RJ predicted as sigma_v / slew rate | 4.49 ps |
 | DJ(dd) | 15.4 ps |
 | DDJ peak-peak from the noiseless waveform | 15.2 ps |
-| TJ @ 1e-12 = DJ + 14.07·RJ | 74.2 ps (0.126 UI) |
+| TJ @ 1e-12 = DJ + 14.07·RJ | 75.2 ps (0.128 UI) |
 
 ![jitter](figures/fig06_jitter.png)
 
@@ -192,11 +195,11 @@ Grid search from 0.1 to 10 Gb/s in 0.1 Gb/s steps, statistical BER, PRBS7 NRZ.
 
 | Operating point (-6 dBm) | no EQ, 1e-12 | no EQ, HD-FEC 3.8e-3 | CTLE, 1e-12 | 7-tap FFE, 1e-12 |
 |---|---|---|---|---|
-| LED A 833 MHz | 3.9 | 4.3 | 6.6 | ≥10 |
-| LED A 542 MHz | 2.9 | 3.3 | 5.5 | 8.2 |
-| LED A 300 MHz | 1.9 | 2.1 | 4.1 | 5.5 |
+| LED A 833 MHz | 3.8 | 4.3 | 6.6 | ≥10 |
+| LED A 542 MHz | 2.9 | 3.3 | 5.5 | 8.1 |
+| LED A 300 MHz | 1.8 | 2.1 | 4.1 | 5.4 |
 | LED B 397 MHz | 2.3 | 2.6 | 4.7 | 6.6 |
-| LED B 197 MHz | 1.3 | 1.5 | 3.2 | 4.1 |
+| LED B 197 MHz | 1.3 | 1.5 | 3.2 | 4.0 |
 
 At -12 dBm, LED A 833 MHz manages 2.6 Gb/s (no EQ), 3.2 (CTLE) and 3.9 (FFE) at
 1e-12. Equalisation helps much less once noise dominates. PAM4 with LED A at
@@ -210,12 +213,15 @@ estimated as SER/2.
 | | BER (statistical) | ISI-only eye height | eye height @1e-12 | eye width @1e-12 |
 |---|---|---|---|---|
 | no EQ | 2.2e-2 | closed (-1.6 mV) | closed | 0 UI |
-| CTLE (zero 833 MHz, poles 3.33 / 6.66 GHz) | 1.6e-54 | 135.1 mV | 73.0 mV | 0.601 UI |
-| 7-tap MMSE FFE | 5.2e-118 | 268.5 mV | 186.4 mV | 0.662 UI |
+| CTLE (zero 833 MHz, poles 3.33 / 6.66 GHz) | < 1e-18 (model value 1.7e-54) | 135.1 mV | 73.0 mV | 0.601 UI |
+| 7-tap MMSE FFE | < 1e-18 (model value 6.0e-117) | 268.5 mV | 186.0 mV | 0.661 UI |
 
 The FFE taps are [-0.124, 2.199, -1.368, 0.343, -0.062, 0.011, -0.002], with a noise
-gain of 2.41×. Such very small BERs only mean that the model is noise-limited far
-below the eye opening. They are not achievable claims.
+gain of 2.41× (applied to both noise sigmas before the BER is computed). BER values
+this small are artefacts of extrapolating a Gaussian tail: they only say the model
+is noise-limited far below the eye opening. They are not achievable or measurable
+error rates, and real links are limited by effects this model leaves out (CDR,
+non-Gaussian tails, crosstalk, non-linearity). The figures show them as "< 1e-18".
 
 ![EQ eyes](figures/fig08_equalization_eyes.png)
 
@@ -238,7 +244,8 @@ I did not measure this cable myself.
 
 The cable was placed between the driver and the LED A 833 MHz link, with its DC
 loss normalised out. That lowers the link f3dB from 663 to 405 MHz. At 3 Gb/s the
-BER goes from 1.9e-88 to 5.5e-6, and the ISI-only eye drops from 94.4 to 16.4 mV.
+BER goes from a model value of 1.5e-85 (error-free for any practical purpose) to
+6.8e-6, and the ISI-only eye drops from 94.4 to 16.4 mV.
 At these rates the electrical interconnect to the LED matters as much as the LED.
 
 ![channel](figures/fig10_sparam_channel.png)
@@ -255,23 +262,23 @@ noise realisation before the scope. Values are the mean ± 1 sd of
 
 | Scope (fs 80 GS/s, no ADC noise) | eye height bias | RJ bias | TJ@1e-12 bias |
 |---|---|---|---|
-| 1 GHz | -74.3 ± 0.06 mV | -0.98 ± 0.19 ps | -8.0 ± 1.9 ps |
-| 2 GHz | -24.0 ± 0.04 mV | -1.11 ± 0.14 ps | -13.8 ± 1.5 ps |
+| 1 GHz | -74.3 ± 0.06 mV | -0.99 ± 0.19 ps | -8.0 ± 1.9 ps |
+| 2 GHz | -24.0 ± 0.04 mV | -1.11 ± 0.14 ps | -13.9 ± 1.5 ps |
 | 5 GHz | -4.78 ± 0.03 mV | -0.58 ± 0.09 ps | -7.4 ± 1.0 ps |
-| 8 GHz | -1.83 ± 0.02 mV | -0.41 ± 0.09 ps | -5.2 ± 0.9 ps |
-| 20 GHz | -0.47 ± 0.02 mV | -0.15 ± 0.06 ps | -1.9 ± 0.6 ps |
+| 8 GHz | -1.82 ± 0.02 mV | -0.42 ± 0.09 ps | -5.2 ± 0.9 ps |
+| 20 GHz | -0.47 ± 0.02 mV | -0.16 ± 0.06 ps | -1.9 ± 0.6 ps |
 
-The true values are an eye height (μ±3σ) of 167.9 mV, RJ of 4.53 ps and TJ of
-78.0 ps. A narrow scope adds ISI, which closes the eye. It also filters part of the
+The true values are an eye height (μ±3σ) of 167.9 mV, RJ of 4.56 ps and TJ of
+78.4 ps. A narrow scope adds ISI, which closes the eye. It also filters part of the
 link noise, which lowers the apparent RJ. At 1 GHz, DJ is inflated (+5.9 ps).
 
 | ENOB (8 GHz, 80 GS/s) | eye height bias | RJ bias | TJ@1e-12 bias |
 |---|---|---|---|
-| 3 | -31.8 mV | +18.3 ps | +257 ps |
+| 3 | -31.8 mV | +18.2 ps | +257 ps |
 | 4 | -10.4 mV | +6.8 ps | +96 ps |
-| 5 | -4.1 mV | +2.2 ps | +31 ps |
-| 6 | -2.4 mV | +0.12 ps | +2.9 ps |
-| 8 | -1.9 mV | -0.43 ps | -5.2 ps |
+| 5 | -4.1 mV | +2.2 ps | +30 ps |
+| 6 | -2.4 mV | +0.13 ps | +3.0 ps |
+| 8 | -1.9 mV | -0.44 ps | -5.2 ps |
 
 ADC noise turns into apparent random jitter. Because TJ extrapolates RJ by about
 14×, low ENOB inflates TJ heavily. Sample rate had little effect in this setup:
@@ -288,8 +295,8 @@ t_meas² ≈ t_true² + t_scope² predicts the measured rise time within 5.1 ps 
 | UI acquired | edges | eye height std | RJ std | DJ std | TJ std |
 |---|---|---|---|---|---|
 | 2 159 | 1 088 | 0.32 mV | n/a | n/a | n/a |
-| 8 636 | 4 352 | 0.18 mV | 0.46 ps | 1.74 ps | 4.69 ps |
-| 34 544 | 17 408 | 0.09 mV | 0.19 ps | 0.74 ps | 1.96 ps |
+| 8 636 | 4 352 | 0.18 mV | 0.46 ps | 1.75 ps | 4.71 ps |
+| 34 544 | 17 408 | 0.09 mV | 0.19 ps | 0.75 ps | 1.96 ps |
 
 With 1 088 edges there are too few samples in the tail window (F < 2 %,
 ≥ 20 samples) for a dual-Dirac fit. Every spread shrinks roughly as 1/sqrt(N).
@@ -310,6 +317,8 @@ With 1 088 edges there are too few samples in the tail window (F < 2 %,
 * Dual-Dirac recovery of known RJ/DJ, the TJ formula, and RJ = sigma_v / slope.
 * MMSE FFE inverting a known ISI channel.
 * Simulated noise RMS vs analytic sigma, and the receiver noise vs the datasheet.
+* Statistical noise sigma independent of the simulation sample rate, and the
+  best-phase tie-break when the BER underflows.
 * Ideal-scope transparency.
 * scikit-rf mixed-mode conversion vs the closed-form SDD21.
 
@@ -332,13 +341,15 @@ python scripts/run_all.py            # ~5 min; writes results/ and figures/
   The parameters are from the literature and a datasheet, not measured.
 * The LED bandwidth data were digitized by eye from a published figure. [F16]
   measured E-O bandwidth with a 1.4 GHz photodiode, so the de-embedded LED
-  bandwidth may be somewhat higher than the values used here.
+  bandwidth may be somewhat higher than the values used here. The model then
+  cascades these values with the 1.4 GHz receiver again, so the receiver pole is
+  partly counted twice and the link bandwidths are conservative.
 * Small-signal, linear LED: no large-signal non-linearity, no
   current-dependent bandwidth during the swing, no thermal effects or droop.
 * Single-pole receiver with white noise. The datasheet gives NEP at one
   frequency only.
 * Extinction ratio and received power are assumptions, and absolute sensitivity
-  is 6.6–10.6 dB more optimistic than [F16]'s measured point (see Section 2).
+  is 6.5–10.4 dB more optimistic than [F16]'s measured point (see Section 2).
 * Statistical BER assumes Gaussian noise and decisions on one sample per UI.
   There is no CDR (a golden clock is used), and the FFE is ideal, infinite
   precision and fitted with knowledge of the pattern. DFE is not implemented.

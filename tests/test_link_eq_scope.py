@@ -48,7 +48,7 @@ def test_simulated_noise_matches_analytic_sigma():
     sps, baud = 16, 1e9
     out = cfg.simulate(np.tile(bits, 40), baud, sps, np.random.default_rng(5))
     noise = out["v"] - out["v_clean"]
-    sig0, sig1 = cfg.sigma_levels(2, f_max=baud * sps / 2)
+    sig0, sig1 = cfg.sigma_levels(2)  # full analogue noise bandwidth
     # average of the two level-dependent variances (balanced pattern)
     expected = np.sqrt(0.5 * (sig0**2 + sig1**2))
     assert noise.std() == pytest.approx(expected, rel=0.03)
@@ -92,3 +92,31 @@ def test_ideal_scope_is_transparent():
 def test_scope_adc_noise_rms():
     sc = Scope(bw_hz=10e9, fs_hz=40e9, enob=6, full_scale_v=1.0)
     assert sc.adc_sigma() == pytest.approx(1 / (64 * np.sqrt(12)))
+
+
+def test_statistical_sigma_uses_full_receiver_noise_bandwidth():
+    # the BER noise must not depend on the simulation sample rate
+    from olsi.analysis import _sigmas
+
+    cfg = LinkConfig(led_f3db_hz=800e6, p_avg_w=dbm_to_w(-6))
+    s_lo = _sigmas(cfg, fs=16 * 1e9)
+    s_hi = _sigmas(cfg, fs=64 * 10e9)
+    assert s_lo == pytest.approx(s_hi)
+    nbw = np.pi / 2 * RECEIVER["f_high_hz"]
+    tia = input_noise_current_density() * RECEIVER["transimpedance_V_per_A"] * np.sqrt(nbw)
+    assert s_lo[0] > tia  # TIA noise plus shot noise, over the full band
+
+
+def test_best_phase_tie_break_when_ber_underflows():
+    # high power, fast LED: BER underflows to 0 at many phases; the chosen
+    # phase must be the widest-open one (the pulse peak), not the first zero
+    from olsi import analysis as an
+
+    cfg = LinkConfig(led_f3db_hz=833e6, p_avg_w=dbm_to_w(0))
+    r = an.analyze_nrz(cfg, 1.0e9, None, 16)
+    assert r["ber"] == 0.0
+    eh = [
+        an.eye.eye_height_nrz(r["samples"][p], prbs(7), r["sigma0"], r["sigma1"], 7.034)
+        for p in range(16)
+    ]
+    assert r["best_phase_index"] == int(np.argmax(eh))
