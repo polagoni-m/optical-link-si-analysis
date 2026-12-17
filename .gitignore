@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# third-party measured channel data (GPL-3.0-or-later): fetched by
+# scripts/fetch_channel.py, never redistributed in this repository
+data/external/
+# output of the CI smoke run
+results/smoke/

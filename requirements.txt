@@ -1,0 +1,6 @@
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+scikit-rf>=1.0
+pytest>=8
+ruff==0.17.7  # pinned: CI runs `ruff format --check`
