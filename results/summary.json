@@ -1,0 +1,1392 @@
+{
+  "mode": "full",
+  "note": "Simulation only - no optical hardware, no lab measurements.",
+  "bandwidth": {
+    "power_law_fits": {
+      "LED A": {
+        "a_MHz": 174.465,
+        "b": 0.608744,
+        "J_range": [
+          2.29,
+          11.49
+        ]
+      },
+      "LED B": {
+        "a_MHz": 106.998,
+        "b": 0.602065,
+        "J_range": [
+          0.74,
+          8.15
+        ]
+      }
+    },
+    "noise_budget": {
+      "noise_bw_MHz": 2192.11,
+      "tia_mVrms": 2.26843,
+      "shot_level1_mVrms": 1.12658,
+      "shot_level0_mVrms": 0.564627,
+      "photocurrent_uA": [
+        18.1543,
+        72.2736
+      ],
+      "rin_what_if": [
+        {
+          "rin_db_hz": null,
+          "sigma1_mV": 2.53278,
+          "p_req_dbm_1e12_1p7G": -14.497
+        },
+        {
+          "rin_db_hz": -150.0,
+          "sigma1_mV": 2.58867,
+          "p_req_dbm_1e12_1p7G": -14.4957
+        },
+        {
+          "rin_db_hz": -140.0,
+          "sigma1_mV": 3.04591,
+          "p_req_dbm_1e12_1p7G": -14.4843
+        },
+        {
+          "rin_db_hz": -130.0,
+          "sigma1_mV": 5.91955,
+          "p_req_dbm_1e12_1p7G": -14.3685
+        },
+        {
+          "rin_db_hz": -125.0,
+          "sigma1_mV": 9.84575,
+          "p_req_dbm_1e12_1p7G": -14.0742
+        }
+      ]
+    },
+    "noise_check": {
+      "input_noise_current_pA_rtHz": 9.69,
+      "nep_450nm_pW_rtHz": 53.8333,
+      "model_output_noise_mVrms_singlepole": 2.27205,
+      "datasheet_output_noise_mVrms": 2.5,
+      "rx_rise_time_single_pole_ps": 249.785,
+      "rx_rise_time_datasheet_ps": 250.0
+    },
+    "chain": [
+      {
+        "label": "LED A @ 16.07 kA/cm2",
+        "led": "A",
+        "J": 16.07,
+        "led_f3db_hz": 833000000.0,
+        "tau_ns": 0.191062,
+        "chain_f3db_MHz": 663.05,
+        "chain_f3db_with_ac_MHz": 663.164,
+        "sigma0_mV": 2.33764,
+        "sigma1_mV": 2.53278,
+        "swing_mV": 270.596
+      },
+      {
+        "label": "LED A @ 6.88 kA/cm2",
+        "led": "A",
+        "J": 6.88,
+        "led_f3db_hz": 542000000.0,
+        "tau_ns": 0.293644,
+        "chain_f3db_MHz": 481.312,
+        "chain_f3db_with_ac_MHz": 481.485,
+        "sigma0_mV": 2.33764,
+        "sigma1_mV": 2.53278,
+        "swing_mV": 270.596
+      },
+      {
+        "label": "LED A @ 2.29 kA/cm2",
+        "led": "A",
+        "J": 2.29,
+        "led_f3db_hz": 300000000.0,
+        "tau_ns": 0.530516,
+        "chain_f3db_MHz": 287.596,
+        "chain_f3db_with_ac_MHz": 287.918,
+        "sigma0_mV": 2.33764,
+        "sigma1_mV": 2.53278,
+        "swing_mV": 270.596
+      },
+      {
+        "label": "LED B @ 8.15 kA/cm2",
+        "led": "B",
+        "J": 8.15,
+        "led_f3db_hz": 397000000.0,
+        "tau_ns": 0.400894,
+        "chain_f3db_MHz": 370.153,
+        "chain_f3db_with_ac_MHz": 370.393,
+        "sigma0_mV": 2.33764,
+        "sigma1_mV": 2.53278,
+        "swing_mV": 270.596
+      },
+      {
+        "label": "LED B @ 2.98 kA/cm2",
+        "led": "B",
+        "J": 2.98,
+        "led_f3db_hz": 197000000.0,
+        "tau_ns": 0.807893,
+        "chain_f3db_MHz": 193.28,
+        "chain_f3db_with_ac_MHz": 193.779,
+        "sigma0_mV": 2.33764,
+        "sigma1_mV": 2.53278,
+        "swing_mV": 270.596
+      }
+    ],
+    "assumptions": {
+      "extinction_ratio_db": 6.0,
+      "rin_db_per_hz": null,
+      "receiver_noise_white": true,
+      "led_single_pole": true,
+      "receiver_single_pole": true
+    },
+    "p_rx_dbm": -6.0
+  },
+  "time_domain": {
+    "config": "LED A @ 16.07 kA/cm2",
+    "baud": 1700000000.0,
+    "p_rx_dbm": -6.0,
+    "pattern_dependence_slow_led": {
+      "config": "LED B @ 2.98 kA/cm2",
+      "rate_Gbps": 1.0,
+      "results": {
+        "PRBS7": {
+          "ber": 4.65545e-93,
+          "eye_height_isi": 0.0930823,
+          "eye_height_at_target": 0.0607143,
+          "eye_width_at_target_ui": 0.535275
+        },
+        "PRBS15": {
+          "ber": 6.06005e-93,
+          "eye_height_isi": 0.0928594,
+          "eye_height_at_target": 0.0604915,
+          "eye_width_at_target_ui": 0.535239
+        },
+        "PRBS31": {
+          "ber": 5.43177e-93,
+          "eye_height_isi": 0.0928591,
+          "eye_height_at_target": 0.0604912,
+          "eye_width_at_target_ui": 0.535223
+        }
+      }
+    },
+    "pattern_dependence": {
+      "PRBS7": {
+        "ber": 0.0,
+        "eye_height_isi": 0.185133,
+        "eye_height_at_target": 0.151384,
+        "eye_width_at_target_ui": 0.838281,
+        "best_phase_ui": -0.15625
+      },
+      "PRBS15": {
+        "ber": 0.0,
+        "eye_height_isi": 0.185133,
+        "eye_height_at_target": 0.151384,
+        "eye_width_at_target_ui": 0.838288,
+        "best_phase_ui": -0.15625
+      },
+      "PRBS31": {
+        "ber": 0.0,
+        "eye_height_isi": 0.185133,
+        "eye_height_at_target": 0.151384,
+        "eye_width_at_target_ui": 0.838364,
+        "best_phase_ui": -0.15625
+      }
+    },
+    "error_counting": [
+      {
+        "p_rx_dbm": -19.6226,
+        "ber_statistical": 0.00995215,
+        "errors": 13145,
+        "bits": 1310680,
+        "ber_counted": 0.0100291,
+        "ci95_lo": 0.00985926,
+        "ci95_hi": 0.0102012,
+        "q_measured": 2.32569,
+        "ber_from_q": 0.0100174
+      },
+      {
+        "p_rx_dbm": -18.3048,
+        "ber_statistical": 0.000993836,
+        "errors": 1270,
+        "bits": 1310680,
+        "ber_counted": 0.000968963,
+        "ci95_lo": 0.000916422,
+        "ci95_hi": 0.00102373,
+        "q_measured": 3.07988,
+        "ber_from_q": 0.00103543
+      },
+      {
+        "p_rx_dbm": -17.435,
+        "ber_statistical": 9.92628e-05,
+        "errors": 126,
+        "bits": 1310680,
+        "ber_counted": 9.61333e-05,
+        "ci95_lo": 8.00822e-05,
+        "ci95_hi": 0.000114458,
+        "q_measured": 3.6639,
+        "ber_from_q": 0.0001242
+      },
+      {
+        "p_rx_dbm": -16.7935,
+        "ber_statistical": 9.92161e-06,
+        "errors": 18,
+        "bits": 1310680,
+        "ber_counted": 1.37333e-05,
+        "ci95_lo": 8.13926e-06,
+        "ci95_hi": 2.17045e-05,
+        "q_measured": 4.14488,
+        "ber_from_q": 1.69995e-05
+      }
+    ],
+    "sensitivity": [
+      {
+        "config": "LED A @ 16.07 kA/cm2",
+        "p_req_dbm_1e9_1p7G": -15.2212,
+        "p_req_dbm_1e12_1p7G": -14.497
+      },
+      {
+        "config": "LED A @ 6.88 kA/cm2",
+        "p_req_dbm_1e9_1p7G": -13.9491,
+        "p_req_dbm_1e12_1p7G": -13.2037
+      },
+      {
+        "config": "LED A @ 2.29 kA/cm2",
+        "p_req_dbm_1e9_1p7G": -9.60502,
+        "p_req_dbm_1e12_1p7G": -8.75723
+      },
+      {
+        "config": "LED B @ 8.15 kA/cm2",
+        "p_req_dbm_1e9_1p7G": -12.3035,
+        "p_req_dbm_1e12_1p7G": -11.509
+      },
+      {
+        "config": "LED B @ 2.98 kA/cm2",
+        "p_req_dbm_1e9_1p7G": null,
+        "p_req_dbm_1e12_1p7G": null
+      }
+    ],
+    "f16_crosscheck": {
+      "reported": {
+        "rate_gbps": 1.7,
+        "ber": 1e-09,
+        "p_rx_dbm": -6.0
+      },
+      "model_required_power": [
+        {
+          "er_db": 3.0,
+          "p_req_dbm_ber1e9": -12.6339
+        },
+        {
+          "er_db": 6.0,
+          "p_req_dbm_ber1e9": -15.2212
+        },
+        {
+          "er_db": 10.0,
+          "p_req_dbm_ber1e9": -16.5899
+        }
+      ]
+    },
+    "jitter": {
+      "edges": 98304,
+      "rj_ps": 4.17968,
+      "dj_dd_ps": 15.4154,
+      "tj_1e12_ps": 74.2192,
+      "tie_rms_ps": 8.45843,
+      "tie_pp_ps": 54.1205,
+      "ddj_pp_noiseless_ps": 15.2213,
+      "rj_predicted_sigma_over_slope_ps": 4.42398,
+      "ui_ps": 588.235
+    }
+  },
+  "max_rate": {
+    "nrz": [
+      {
+        "config": "LED A @ 16.07 kA/cm2",
+        "p_rx_dbm": -6.0,
+        "led_f3db_MHz": 833.0,
+        "max_rate_Gbps_none_1e-12": 3.9,
+        "max_rate_Gbps_none_HD-FEC": 4.3,
+        "max_rate_Gbps_ctle_1e-12": 6.6,
+        "max_rate_Gbps_ctle_HD-FEC": 8.6,
+        "max_rate_Gbps_ffe_1e-12": 10.0,
+        "max_rate_Gbps_ffe_HD-FEC": 10.0
+      },
+      {
+        "config": "LED A @ 6.88 kA/cm2",
+        "p_rx_dbm": -6.0,
+        "led_f3db_MHz": 542.0,
+        "max_rate_Gbps_none_1e-12": 2.9,
+        "max_rate_Gbps_none_HD-FEC": 3.3,
+        "max_rate_Gbps_ctle_1e-12": 5.5,
+        "max_rate_Gbps_ctle_HD-FEC": 7.4,
+        "max_rate_Gbps_ffe_1e-12": 8.2,
+        "max_rate_Gbps_ffe_HD-FEC": 10.0
+      },
+      {
+        "config": "LED A @ 2.29 kA/cm2",
+        "p_rx_dbm": -6.0,
+        "led_f3db_MHz": 300.0,
+        "max_rate_Gbps_none_1e-12": 1.9,
+        "max_rate_Gbps_none_HD-FEC": 2.1,
+        "max_rate_Gbps_ctle_1e-12": 4.1,
+        "max_rate_Gbps_ctle_HD-FEC": 5.7,
+        "max_rate_Gbps_ffe_1e-12": 5.5,
+        "max_rate_Gbps_ffe_HD-FEC": 10.0
+      },
+      {
+        "config": "LED B @ 8.15 kA/cm2",
+        "p_rx_dbm": -6.0,
+        "led_f3db_MHz": 397.0,
+        "max_rate_Gbps_none_1e-12": 2.3,
+        "max_rate_Gbps_none_HD-FEC": 2.6,
+        "max_rate_Gbps_ctle_1e-12": 4.7,
+        "max_rate_Gbps_ctle_HD-FEC": 6.5,
+        "max_rate_Gbps_ffe_1e-12": 6.6,
+        "max_rate_Gbps_ffe_HD-FEC": 10.0
+      },
+      {
+        "config": "LED B @ 2.98 kA/cm2",
+        "p_rx_dbm": -6.0,
+        "led_f3db_MHz": 197.0,
+        "max_rate_Gbps_none_1e-12": 1.3,
+        "max_rate_Gbps_none_HD-FEC": 1.5,
+        "max_rate_Gbps_ctle_1e-12": 3.2,
+        "max_rate_Gbps_ctle_HD-FEC": 4.6,
+        "max_rate_Gbps_ffe_1e-12": 4.1,
+        "max_rate_Gbps_ffe_HD-FEC": 8.3
+      },
+      {
+        "config": "LED A @ 16.07 kA/cm2",
+        "p_rx_dbm": -12.0,
+        "led_f3db_MHz": 833.0,
+        "max_rate_Gbps_none_1e-12": 2.6,
+        "max_rate_Gbps_none_HD-FEC": 3.9,
+        "max_rate_Gbps_ctle_1e-12": 3.2,
+        "max_rate_Gbps_ctle_HD-FEC": 6.3,
+        "max_rate_Gbps_ffe_1e-12": 3.9,
+        "max_rate_Gbps_ffe_HD-FEC": 8.7
+      },
+      {
+        "config": "LED A @ 6.88 kA/cm2",
+        "p_rx_dbm": -12.0,
+        "led_f3db_MHz": 542.0,
+        "max_rate_Gbps_none_1e-12": 2.0,
+        "max_rate_Gbps_none_HD-FEC": 3.0,
+        "max_rate_Gbps_ctle_1e-12": 2.5,
+        "max_rate_Gbps_ctle_HD-FEC": 5.2,
+        "max_rate_Gbps_ffe_1e-12": 3.0,
+        "max_rate_Gbps_ffe_HD-FEC": 6.5
+      },
+      {
+        "config": "LED A @ 2.29 kA/cm2",
+        "p_rx_dbm": -12.0,
+        "led_f3db_MHz": 300.0,
+        "max_rate_Gbps_none_1e-12": 1.2,
+        "max_rate_Gbps_none_HD-FEC": 1.9,
+        "max_rate_Gbps_ctle_1e-12": 1.7,
+        "max_rate_Gbps_ctle_HD-FEC": 3.8,
+        "max_rate_Gbps_ffe_1e-12": 1.9,
+        "max_rate_Gbps_ffe_HD-FEC": 4.4
+      },
+      {
+        "config": "LED B @ 8.15 kA/cm2",
+        "p_rx_dbm": -12.0,
+        "led_f3db_MHz": 397.0,
+        "max_rate_Gbps_none_1e-12": 1.5,
+        "max_rate_Gbps_none_HD-FEC": 2.4,
+        "max_rate_Gbps_ctle_1e-12": 2.0,
+        "max_rate_Gbps_ctle_HD-FEC": 4.4,
+        "max_rate_Gbps_ffe_1e-12": 2.4,
+        "max_rate_Gbps_ffe_HD-FEC": 5.3
+      },
+      {
+        "config": "LED B @ 2.98 kA/cm2",
+        "p_rx_dbm": -12.0,
+        "led_f3db_MHz": 197.0,
+        "max_rate_Gbps_none_1e-12": 0.9,
+        "max_rate_Gbps_none_HD-FEC": 1.3,
+        "max_rate_Gbps_ctle_1e-12": 1.3,
+        "max_rate_Gbps_ctle_HD-FEC": 2.9,
+        "max_rate_Gbps_ffe_1e-12": 1.4,
+        "max_rate_Gbps_ffe_HD-FEC": 3.2
+      }
+    ],
+    "pam4_ledA_max": {
+      "max_bitrate_Gbps_none_1e-12": 4.0,
+      "max_bitrate_Gbps_none_HD-FEC": 4.8,
+      "max_bitrate_Gbps_ffe_1e-12": 9.6,
+      "max_bitrate_Gbps_ffe_HD-FEC": 10.0
+    },
+    "pam4_p_rx_dbm": -6.0,
+    "rate_step_Gbps": 0.1
+  },
+  "equalization": {
+    "rate_Gbps": 4.5,
+    "config": "LED A @ 16.07 kA/cm2",
+    "results": {
+      "none": {
+        "ber": 0.0215485,
+        "eye_height_isi_mV": -1.57656,
+        "eye_height_1e12_mV": -35.6791,
+        "eye_width_1e12_UI": 0.0
+      },
+      "ctle": {
+        "ber": 1.61969e-54,
+        "eye_height_isi_mV": 135.066,
+        "eye_height_1e12_mV": 73.0053,
+        "eye_width_1e12_UI": 0.60113,
+        "params": {
+          "fz_hz": 833000000.0,
+          "fp1_hz": 3332000000.0,
+          "fp2_hz": 6664000000.0,
+          "peaking_ratio": 4.0
+        }
+      },
+      "ffe7": {
+        "ber": 5.21097e-118,
+        "eye_height_isi_mV": 268.537,
+        "eye_height_1e12_mV": 186.392,
+        "eye_width_1e12_UI": 0.662367,
+        "taps": [
+          -0.12432,
+          2.19891,
+          -1.3682,
+          0.342575,
+          -0.0622928,
+          0.0112248,
+          -0.00187996
+        ],
+        "noise_gain": 2.40878
+      }
+    }
+  },
+  "pam4_example": {
+    "baud": 1500000000.0,
+    "ber_approx": 1.06653e-41,
+    "eye_heights_isi_mV": [
+      65.3765,
+      65.3584,
+      65.3416
+    ]
+  },
+  "sparam": {
+    "file": "HDMICableSENoDeembedding.s4p",
+    "sha256": "26b571775ac99864a5c72d1decbe7f3f75f42f45e633f1fd9fe098abd43dd2fa",
+    "f_max_GHz": 20.0,
+    "n_points": 4001,
+    "sdd21_f3db_MHz": 872.212,
+    "insertion_loss_db": {
+      "0.5GHz": 2.19962,
+      "0.85GHz": 2.99717,
+      "1.25GHz": 3.8743,
+      "2.5GHz": 6.23789,
+      "5GHz": 13.2753,
+      "10GHz": 28.015
+    },
+    "step_rise_10_90_ps": 1188.42,
+    "delay_50pct_ns": 9.425,
+    "electrical_eyes": {
+      "2.5Gbps": {
+        "eye_height_isi_norm": 0.685814,
+        "eye_height_isi_norm_ffe7": 0.970186,
+        "il_at_nyquist_db": 3.8743
+      },
+      "5Gbps": {
+        "eye_height_isi_norm": 0.483007,
+        "eye_height_isi_norm_ffe7": 0.947927,
+        "il_at_nyquist_db": 6.23789
+      },
+      "10Gbps": {
+        "eye_height_isi_norm": 0.188026,
+        "eye_height_isi_norm_ffe7": 0.853153,
+        "il_at_nyquist_db": 13.2753
+      }
+    },
+    "optical_link_with_cable": {
+      "1.7Gbps": {
+        "ber_no_cable": 0.0,
+        "ber_with_cable": 4.53559e-160,
+        "eh_isi_mV_no_cable": 181.334,
+        "eh_isi_mV_with_cable": 126.31
+      },
+      "3Gbps": {
+        "ber_no_cable": 1.94459e-88,
+        "ber_with_cable": 5.46935e-06,
+        "eh_isi_mV_no_cable": 94.3912,
+        "eh_isi_mV_with_cable": 16.4201
+      }
+    },
+    "chain_f3db_with_cable_MHz": 405.377
+  },
+  "scope": {
+    "config": "LED A @ 16.07 kA/cm2",
+    "baud": 1700000000.0,
+    "n_seeds": 10,
+    "ui_per_record": 34544,
+    "full_scale_mV": 338.246,
+    "rise_time": [
+      {
+        "scope_bw_GHz": 1.0,
+        "tr_scope_ps": 350.103,
+        "tr_true_ps": 519.837,
+        "tr_measured_ps": 621.656,
+        "tr_rss_prediction_ps": 626.74,
+        "tr_corrected_ps": 513.697
+      },
+      {
+        "scope_bw_GHz": 2.0,
+        "tr_scope_ps": 175.196,
+        "tr_true_ps": 519.837,
+        "tr_measured_ps": 546.935,
+        "tr_rss_prediction_ps": 548.566,
+        "tr_corrected_ps": 518.116
+      },
+      {
+        "scope_bw_GHz": 3.0,
+        "tr_scope_ps": 117.02,
+        "tr_true_ps": 519.837,
+        "tr_measured_ps": 531.138,
+        "tr_rss_prediction_ps": 532.846,
+        "tr_corrected_ps": 518.086
+      },
+      {
+        "scope_bw_GHz": 5.0,
+        "tr_scope_ps": 70.2435,
+        "tr_true_ps": 519.837,
+        "tr_measured_ps": 523.382,
+        "tr_rss_prediction_ps": 524.562,
+        "tr_corrected_ps": 518.647
+      },
+      {
+        "scope_bw_GHz": 8.0,
+        "tr_scope_ps": 44.4555,
+        "tr_true_ps": 519.837,
+        "tr_measured_ps": 521.213,
+        "tr_rss_prediction_ps": 521.735,
+        "tr_corrected_ps": 519.313
+      },
+      {
+        "scope_bw_GHz": 13.0,
+        "tr_scope_ps": 26.9188,
+        "tr_true_ps": 519.837,
+        "tr_measured_ps": 520.36,
+        "tr_rss_prediction_ps": 520.534,
+        "tr_corrected_ps": 519.664
+      },
+      {
+        "scope_bw_GHz": 20.0,
+        "tr_scope_ps": 19.6267,
+        "tr_true_ps": 519.837,
+        "tr_measured_ps": 520.06,
+        "tr_rss_prediction_ps": 520.208,
+        "tr_corrected_ps": 519.69
+      }
+    ],
+    "sweeps": {
+      "bandwidth": [
+        {
+          "scope_bw_GHz": 1.0,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 93.5826,
+            "meas_std": 0.0320493,
+            "bias_mean": -74.2955,
+            "bias_std": 0.0585364
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 5.34366,
+            "meas_std": 0.00164459,
+            "bias_mean": -4.58644,
+            "bias_std": 0.00888182
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 3.54992,
+            "meas_std": 0.16472,
+            "bias_mean": -0.984614,
+            "bias_std": 0.18813
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 20.0598,
+            "meas_std": 0.638751,
+            "bias_mean": 5.90628,
+            "bias_std": 0.773243
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 70.0035,
+            "meas_std": 1.68757,
+            "bias_mean": -7.94623,
+            "bias_std": 1.89012
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 10.653,
+            "meas_std": 0.012556,
+            "bias_mean": 2.12696,
+            "bias_std": 0.0198962
+          }
+        },
+        {
+          "scope_bw_GHz": 2.0,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 143.877,
+            "meas_std": 0.0379266,
+            "bias_mean": -24.0011,
+            "bias_std": 0.0440052
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 7.93901,
+            "meas_std": 0.00418434,
+            "bias_mean": -1.99109,
+            "bias_std": 0.00682626
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 3.42894,
+            "meas_std": 0.130577,
+            "bias_mean": -1.10559,
+            "bias_std": 0.14133
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 15.8852,
+            "meas_std": 0.465151,
+            "bias_mean": 1.73178,
+            "bias_std": 0.538471
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 64.1269,
+            "meas_std": 1.37867,
+            "bias_mean": -13.8228,
+            "bias_std": 1.47044
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.47715,
+            "meas_std": 0.0101315,
+            "bias_mean": -0.0488776,
+            "bias_std": 0.0162988
+          }
+        },
+        {
+          "scope_bw_GHz": 3.0,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 155.829,
+            "meas_std": 0.0461868,
+            "bias_mean": -12.0496,
+            "bias_std": 0.0359203
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 8.85887,
+            "meas_std": 0.00610073,
+            "bias_mean": -1.07123,
+            "bias_std": 0.00520418
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 3.67356,
+            "meas_std": 0.129193,
+            "bias_mean": -0.860974,
+            "bias_std": 0.11628
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 15.3042,
+            "meas_std": 0.475376,
+            "bias_mean": 1.15071,
+            "bias_std": 0.427707
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 66.9874,
+            "meas_std": 1.35124,
+            "bias_mean": -10.9623,
+            "bias_std": 1.22673
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.35776,
+            "meas_std": 0.0116638,
+            "bias_mean": -0.16827,
+            "bias_std": 0.0131223
+          }
+        },
+        {
+          "scope_bw_GHz": 5.0,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 163.094,
+            "meas_std": 0.0528397,
+            "bias_mean": -4.78448,
+            "bias_std": 0.0274615
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.50933,
+            "meas_std": 0.00782203,
+            "bias_mean": -0.420766,
+            "bias_std": 0.00367706
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 3.95452,
+            "meas_std": 0.134627,
+            "bias_mean": -0.580016,
+            "bias_std": 0.0920203
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 14.9191,
+            "meas_std": 0.548813,
+            "bias_mean": 0.765666,
+            "bias_std": 0.351258
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 70.5551,
+            "meas_std": 1.35872,
+            "bias_mean": -7.39456,
+            "bias_std": 0.964057
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.37156,
+            "meas_std": 0.0135926,
+            "bias_mean": -0.154461,
+            "bias_std": 0.0092771
+          }
+        },
+        {
+          "scope_bw_GHz": 8.0,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 166.052,
+            "meas_std": 0.0582845,
+            "bias_mean": -1.82569,
+            "bias_std": 0.0207837
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.71412,
+            "meas_std": 0.00864087,
+            "bias_mean": -0.215983,
+            "bias_std": 0.0025955
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 4.12072,
+            "meas_std": 0.129866,
+            "bias_mean": -0.413819,
+            "bias_std": 0.0889424
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 14.8282,
+            "meas_std": 0.567911,
+            "bias_mean": 0.67474,
+            "bias_std": 0.386096
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 72.8024,
+            "meas_std": 1.27645,
+            "bias_mean": -5.14726,
+            "bias_std": 0.883336
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.41362,
+            "meas_std": 0.0143944,
+            "bias_mean": -0.112409,
+            "bias_std": 0.00648749
+          }
+        },
+        {
+          "scope_bw_GHz": 13.0,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 167.045,
+            "meas_std": 0.0626142,
+            "bias_mean": -0.832885,
+            "bias_std": 0.0198736
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.74992,
+            "meas_std": 0.0090984,
+            "bias_mean": -0.180176,
+            "bias_std": 0.00232833
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 4.29111,
+            "meas_std": 0.102242,
+            "bias_mean": -0.243422,
+            "bias_std": 0.0815567
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 14.5315,
+            "meas_std": 0.471626,
+            "bias_mean": 0.378009,
+            "bias_std": 0.369028
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 74.903,
+            "meas_std": 0.988977,
+            "bias_mean": -3.04669,
+            "bias_std": 0.787533
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.45459,
+            "meas_std": 0.0149967,
+            "bias_mean": -0.071431,
+            "bias_std": 0.00525176
+          }
+        },
+        {
+          "scope_bw_GHz": 20.0,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 167.409,
+            "meas_std": 0.064064,
+            "bias_mean": -0.468798,
+            "bias_std": 0.020014
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.77189,
+            "meas_std": 0.00924969,
+            "bias_mean": -0.158206,
+            "bias_std": 0.00231345
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 4.37964,
+            "meas_std": 0.0891596,
+            "bias_mean": -0.154895,
+            "bias_std": 0.0575989
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 14.3988,
+            "meas_std": 0.407739,
+            "bias_mean": 0.245368,
+            "bias_std": 0.262015
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 76.0159,
+            "meas_std": 0.874536,
+            "bias_mean": -1.93384,
+            "bias_std": 0.554507
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.48001,
+            "meas_std": 0.0158168,
+            "bias_mean": -0.0460107,
+            "bias_std": 0.00355405
+          }
+        }
+      ],
+      "enob": [
+        {
+          "enob": 3,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 136.04,
+            "meas_std": 0.274248,
+            "bias_mean": -31.8377,
+            "bias_std": 0.27351
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 6.91642,
+            "meas_std": 0.016314,
+            "bias_mean": -3.01368,
+            "bias_std": 0.0171682
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 22.8032,
+            "meas_std": 1.14816,
+            "bias_mean": 18.2687,
+            "bias_std": 1.17568
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 14.6244,
+            "meas_std": 4.82613,
+            "bias_mean": 0.470945,
+            "bias_std": 4.99023
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 335.442,
+            "meas_std": 11.3951,
+            "bias_mean": 257.493,
+            "bias_std": 11.6076
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 23.0669,
+            "meas_std": 0.106673,
+            "bias_mean": 14.5409,
+            "bias_std": 0.109906
+          }
+        },
+        {
+          "enob": 4,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 157.506,
+            "meas_std": 0.184356,
+            "bias_mean": -10.3721,
+            "bias_std": 0.17494
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 8.71074,
+            "meas_std": 0.0185753,
+            "bias_mean": -1.21936,
+            "bias_std": 0.0165724
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 11.3288,
+            "meas_std": 0.532481,
+            "bias_mean": 6.79429,
+            "bias_std": 0.551848
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 14.5241,
+            "meas_std": 1.98683,
+            "bias_mean": 0.370676,
+            "bias_std": 2.04474
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 173.909,
+            "meas_std": 5.54257,
+            "bias_mean": 95.9593,
+            "bias_std": 5.77042
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 13.3728,
+            "meas_std": 0.0504014,
+            "bias_mean": 4.84674,
+            "bias_std": 0.0470678
+          }
+        },
+        {
+          "enob": 5,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 163.817,
+            "meas_std": 0.119477,
+            "bias_mean": -4.06079,
+            "bias_std": 0.102359
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.43004,
+            "meas_std": 0.0151708,
+            "bias_mean": -0.500065,
+            "bias_std": 0.0115268
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 6.72657,
+            "meas_std": 0.344145,
+            "bias_mean": 2.19204,
+            "bias_std": 0.386136
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 13.8415,
+            "meas_std": 1.37055,
+            "bias_mean": -0.311943,
+            "bias_std": 1.46404
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 108.477,
+            "meas_std": 3.49166,
+            "bias_mean": 30.5278,
+            "bias_std": 3.98534
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 9.80906,
+            "meas_std": 0.0440812,
+            "bias_mean": 1.28304,
+            "bias_std": 0.0419032
+          }
+        },
+        {
+          "enob": 6,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 165.483,
+            "meas_std": 0.0832361,
+            "bias_mean": -2.39525,
+            "bias_std": 0.0581024
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.64011,
+            "meas_std": 0.0117877,
+            "bias_mean": -0.289991,
+            "bias_std": 0.00694038
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 4.65653,
+            "meas_std": 0.130805,
+            "bias_mean": 0.121997,
+            "bias_std": 0.186128
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 15.3676,
+            "meas_std": 0.641625,
+            "bias_mean": 1.21416,
+            "bias_std": 0.813325
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 80.8802,
+            "meas_std": 1.22299,
+            "bias_mean": 2.93054,
+            "bias_std": 1.81814
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.77158,
+            "meas_std": 0.0280435,
+            "bias_mean": 0.245553,
+            "bias_std": 0.0191595
+          }
+        },
+        {
+          "enob": 7,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 165.907,
+            "meas_std": 0.0676176,
+            "bias_mean": -1.97076,
+            "bias_std": 0.0356411
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.69516,
+            "meas_std": 0.0100209,
+            "bias_mean": -0.234943,
+            "bias_std": 0.00436546
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 4.11869,
+            "meas_std": 0.151752,
+            "bias_mean": -0.41585,
+            "bias_std": 0.132268
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 15.5855,
+            "meas_std": 0.644053,
+            "bias_mean": 1.43203,
+            "bias_std": 0.564487
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 73.5312,
+            "meas_std": 1.50848,
+            "bias_mean": -4.41855,
+            "bias_std": 1.30486
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.50264,
+            "meas_std": 0.0199956,
+            "bias_mean": -0.0233828,
+            "bias_std": 0.00948228
+          }
+        },
+        {
+          "enob": 8,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 166.015,
+            "meas_std": 0.0618313,
+            "bias_mean": -1.86313,
+            "bias_std": 0.0260562
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.70922,
+            "meas_std": 0.0092516,
+            "bias_mean": -0.220883,
+            "bias_std": 0.00323473
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 4.09987,
+            "meas_std": 0.140859,
+            "bias_mean": -0.434668,
+            "bias_std": 0.0981163
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 15.1009,
+            "meas_std": 0.585446,
+            "bias_mean": 0.947431,
+            "bias_std": 0.410775
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 72.7818,
+            "meas_std": 1.41002,
+            "bias_mean": -5.16789,
+            "bias_std": 0.980014
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.43523,
+            "meas_std": 0.0169083,
+            "bias_mean": -0.0907968,
+            "bias_std": 0.00654577
+          }
+        }
+      ],
+      "sample_rate": [
+        {
+          "fs_GSps": 10.0,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 164.262,
+            "meas_std": 0.0503396,
+            "bias_mean": -3.61572,
+            "bias_std": 0.0428101
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.57868,
+            "meas_std": 0.0079731,
+            "bias_mean": -0.351418,
+            "bias_std": 0.00535431
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 4.27624,
+            "meas_std": 0.127871,
+            "bias_mean": -0.258294,
+            "bias_std": 0.122833
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 15.1967,
+            "meas_std": 0.516096,
+            "bias_mean": 1.04323,
+            "bias_std": 0.518044
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 75.359,
+            "meas_std": 1.29331,
+            "bias_mean": -2.5907,
+            "bias_std": 1.22855
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.66486,
+            "meas_std": 0.0185021,
+            "bias_mean": 0.138836,
+            "bias_std": 0.0187875
+          }
+        },
+        {
+          "fs_GSps": 20.0,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 165.944,
+            "meas_std": 0.0542927,
+            "bias_mean": -1.93443,
+            "bias_std": 0.0288007
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.70662,
+            "meas_std": 0.00824873,
+            "bias_mean": -0.223485,
+            "bias_std": 0.00368847
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 4.10452,
+            "meas_std": 0.128671,
+            "bias_mean": -0.430019,
+            "bias_std": 0.111387
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 14.8826,
+            "meas_std": 0.55551,
+            "bias_mean": 0.72914,
+            "bias_std": 0.438822
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 72.6289,
+            "meas_std": 1.27085,
+            "bias_mean": -5.32078,
+            "bias_std": 1.14433
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.41325,
+            "meas_std": 0.014125,
+            "bias_mean": -0.112771,
+            "bias_std": 0.00702013
+          }
+        },
+        {
+          "fs_GSps": 40.0,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 166.054,
+            "meas_std": 0.0583611,
+            "bias_mean": -1.8238,
+            "bias_std": 0.0206014
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.71421,
+            "meas_std": 0.0086362,
+            "bias_mean": -0.215892,
+            "bias_std": 0.00256289
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 4.11583,
+            "meas_std": 0.127808,
+            "bias_mean": -0.418708,
+            "bias_std": 0.0906675
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 14.8507,
+            "meas_std": 0.559601,
+            "bias_mean": 0.69723,
+            "bias_std": 0.392396
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 72.7561,
+            "meas_std": 1.2559,
+            "bias_mean": -5.19356,
+            "bias_std": 0.901097
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.41443,
+            "meas_std": 0.0142448,
+            "bias_mean": -0.111598,
+            "bias_std": 0.00648133
+          }
+        },
+        {
+          "fs_GSps": 80.0,
+          "eh_mV": {
+            "true_mean": 167.878,
+            "meas_mean": 166.052,
+            "meas_std": 0.0582845,
+            "bias_mean": -1.82569,
+            "bias_std": 0.0207837
+          },
+          "q": {
+            "true_mean": 9.9301,
+            "meas_mean": 9.71412,
+            "meas_std": 0.00864087,
+            "bias_mean": -0.215983,
+            "bias_std": 0.0025955
+          },
+          "rj_ps": {
+            "true_mean": 4.53454,
+            "meas_mean": 4.12072,
+            "meas_std": 0.129866,
+            "bias_mean": -0.413819,
+            "bias_std": 0.0889424
+          },
+          "dj_ps": {
+            "true_mean": 14.1535,
+            "meas_mean": 14.8282,
+            "meas_std": 0.567911,
+            "bias_mean": 0.67474,
+            "bias_std": 0.386096
+          },
+          "tj_ps": {
+            "true_mean": 77.9497,
+            "meas_mean": 72.8024,
+            "meas_std": 1.27645,
+            "bias_mean": -5.14726,
+            "bias_std": 0.883336
+          },
+          "tie_rms_ps": {
+            "true_mean": 8.52602,
+            "meas_mean": 8.41362,
+            "meas_std": 0.0143944,
+            "bias_mean": -0.112409,
+            "bias_std": 0.00648749
+          }
+        }
+      ]
+    },
+    "repeatability": [
+      {
+        "ui_acquired": 2159,
+        "edges_mean": 1088.0,
+        "eh_mV_mean": 165.621,
+        "rj_ps_mean": null,
+        "dj_ps_mean": null,
+        "tj_ps_mean": null,
+        "eh_mV_std": 0.319683,
+        "rj_ps_std": null,
+        "dj_ps_std": null,
+        "tj_ps_std": null
+      },
+      {
+        "ui_acquired": 8636,
+        "edges_mean": 4352.0,
+        "eh_mV_mean": 165.588,
+        "rj_ps_mean": 4.98384,
+        "dj_ps_mean": 14.4852,
+        "tj_ps_mean": 84.6027,
+        "eh_mV_std": 0.180827,
+        "rj_ps_std": 0.455548,
+        "dj_ps_std": 1.7401,
+        "tj_ps_std": 4.68866
+      },
+      {
+        "ui_acquired": 34544,
+        "edges_mean": 17408.0,
+        "eh_mV_mean": 165.555,
+        "rj_ps_mean": 4.94941,
+        "dj_ps_mean": 14.7269,
+        "tj_ps_mean": 84.3599,
+        "eh_mV_std": 0.0891306,
+        "rj_ps_std": 0.190429,
+        "dj_ps_std": 0.744063,
+        "tj_ps_std": 1.95738
+      }
+    ]
+  }
+}
