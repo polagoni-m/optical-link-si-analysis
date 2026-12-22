@@ -375,6 +375,10 @@ python scripts/run_all.py            # ~5 min; writes results/ and figures/
   and not included in this repository.
 * **scikit-rf** (BSD-3-Clause) is used to read Touchstone files.
 
+## Docs
+
+- [Design notes](docs/DESIGN_NOTES.md): signal chain, key equations, design choices and where each result comes from.
+
 ## Licence
 
 MIT, see `LICENSE`.
