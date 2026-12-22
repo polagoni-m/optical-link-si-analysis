@@ -1,5 +1,9 @@
 # optical-link-si-analysis
 
+![Simulated NRZ eye diagram building up at 1.7 Gb/s](figures/demo.gif)
+
+*Simulated micro-LED optical link: NRZ eye diagram accumulating trace by trace at 1.7 Gb/s, -6 dBm received power (`olsi.link.LinkConfig.simulate` at the `scripts/run_all.py` operating point, PRBS7, seed 2026)*
+
 Simulation and analysis of a short-reach **micro-LED optical link**, looked at
 the way a high-speed test engineer would: small-signal bandwidth, eye diagrams,
 jitter decomposition, BER (statistical and by error counting), bathtub curves,
